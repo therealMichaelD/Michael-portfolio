@@ -1,6 +1,7 @@
 import cheetly from './cheetly'
+import dartbeats from './dartbeats'
 import unipaprOne from './unipapr-one'
 import studyBeer from './studybeer'
 
 // Products shown on /products
-export const PRODUCTS = [unipaprOne, studyBeer, cheetly,]
+export const PRODUCTS = [dartbeats, unipaprOne, cheetly, studyBeer]

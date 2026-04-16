@@ -5,8 +5,9 @@ import ImageTile from './ImageTile'
 
 const TileCard = ({ item }) => {
   const isReading = item.href?.startsWith('/readings') // infer type from href
+  const isExternal = /^https?:\/\//.test(item.href || '')
   const disabled = item.disabled || !item.href
-  const Wrapper = disabled ? 'div' : Link
+  const Wrapper = disabled ? 'div' : isExternal ? 'a' : Link
   const motionClasses =
     !isReading && !disabled
       ? 'transition-transform duration-500 hover:-translate-y-2 hover:shadow-[0_16px_40px_rgba(15,23,42,0.25)]'
@@ -16,6 +17,14 @@ const TileCard = ({ item }) => {
 
   const wrapperProps = disabled
     ? { className: `${baseClass} ${disabledClass}`, 'aria-disabled': true }
+    : isExternal
+    ? {
+        href: item.href,
+        target: '_blank',
+        rel: 'noreferrer',
+        className: baseClass,
+        'aria-label': item.title,
+      }
     : { to: item.href, className: baseClass, 'aria-label': isReading ? item.title : undefined }
 
   return (
