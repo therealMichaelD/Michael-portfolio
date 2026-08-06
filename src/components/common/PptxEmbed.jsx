@@ -9,13 +9,18 @@ import React, { useMemo } from 'react'
  * - Shows a helpful message in local/dev where online viewers can't fetch `localhost`.
  */
 export default function PptxEmbed({ url, className = '', title = 'PowerPoint viewer' }) {
-  if (!url) return null
-
   // Resolve absolute URL for /public files like '/docs/deck.pptx'
   const absUrl = useMemo(() => {
-    try { return url.startsWith('http') ? url : new URL(url, window.location.origin).href }
+    if (!url) return ''
+    try {
+      return url.startsWith('http') || typeof window === 'undefined'
+        ? url
+        : new URL(url, window.location.origin).href
+    }
     catch { return url }
   }, [url])
+
+  if (!url) return null
 
   const isHttps = typeof window !== 'undefined' && window.location.protocol === 'https:'
   const isLocalhost = typeof window !== 'undefined' && /(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)

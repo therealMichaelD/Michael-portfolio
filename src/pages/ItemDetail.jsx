@@ -43,6 +43,176 @@ const renderSurfaceRows = (surfaces, keyPrefix = 'surface-row') => {
   ))
 }
 
+const getInitialMediaTab = ({ hasLiveApp, hasGallery, hasPdf, hasPpt, hasVideo, hasRepo }) => {
+  if (hasLiveApp) return 'app'
+  if (hasGallery) return 'gallery'
+  if (hasPdf) return 'pdf'
+  if (hasPpt) return 'ppt'
+  if (hasVideo) return 'video'
+  if (hasRepo) return 'repo'
+  return 'gallery'
+}
+
+const MediaViewer = ({ item, blocks }) => {
+  const galleryImages = (item.gallery || []).filter((image) => image?.src)
+  const hasGallery = galleryImages.length > 0
+  const hasLiveApp = Boolean(blocks.liveAppUrl)
+  const hasPdf = Boolean(blocks.pdfUrl)
+  const hasPpt = Boolean(blocks.pptUrl)
+  const hasVideo = Boolean(blocks.youtubeId)
+  const hasRepo = Boolean(blocks.repo)
+  const hasMedia = hasLiveApp || hasGallery || hasPdf || hasPpt || hasVideo || hasRepo
+
+  const [tab, setTab] = useState(() =>
+    getInitialMediaTab({ hasLiveApp, hasGallery, hasPdf, hasPpt, hasVideo, hasRepo })
+  )
+
+  if (!hasMedia) return null
+
+  const imagesForCarousel = hasGallery
+    ? [
+        item.heroImage ? { src: item.heroImage, caption: item.title || 'Hero' } : null,
+        ...galleryImages,
+      ].filter(Boolean)
+    : []
+
+  return (
+    <div className="w-full rounded-[28px] border border-black/10 overflow-hidden bg-white">
+      <div className="flex items-center justify-between gap-3 p-2 sm:p-3 border-b">
+        <div className="inline-flex rounded-full border border-black/10 overflow-hidden">
+          {hasLiveApp && (
+            <button
+              type="button"
+              onClick={() => setTab('app')}
+              className={`px-3 py-1.5 text-sm ${
+                tab === 'app' ? 'bg-zinc-900 text-white' : 'text-zinc-700 hover:bg-zinc-100'
+              }`}
+            >
+              Live App
+            </button>
+          )}
+          {hasGallery && (
+            <button
+              type="button"
+              onClick={() => setTab('gallery')}
+              className={`px-3 py-1.5 text-sm ${
+                tab === 'gallery' ? 'bg-zinc-900 text-white' : 'text-zinc-700 hover:bg-zinc-100'
+              }`}
+            >
+              Gallery
+            </button>
+          )}
+          {hasPdf && (
+            <button
+              type="button"
+              onClick={() => setTab('pdf')}
+              className={`px-3 py-1.5 text-sm ${
+                tab === 'pdf' ? 'bg-zinc-900 text-white' : 'text-zinc-700 hover:bg-zinc-100'
+              }`}
+            >
+              PDF
+            </button>
+          )}
+          {hasPpt && (
+            <button
+              type="button"
+              onClick={() => setTab('ppt')}
+              className={`px-3 py-1.5 text-sm ${
+                tab === 'ppt' ? 'bg-zinc-900 text-white' : 'text-zinc-700 hover:bg-zinc-100'
+              }`}
+            >
+              PPT
+            </button>
+          )}
+          {hasVideo && (
+            <button
+              type="button"
+              onClick={() => setTab('video')}
+              className={`px-3 py-1.5 text-sm ${
+                tab === 'video' ? 'bg-zinc-900 text-white' : 'text-zinc-700 hover:bg-zinc-100'
+              }`}
+            >
+              Video
+            </button>
+          )}
+          {hasRepo && (
+            <button
+              type="button"
+              onClick={() => setTab('repo')}
+              className={`px-3 py-1.5 text-sm ${
+                tab === 'repo' ? 'bg-zinc-900 text-white' : 'text-zinc-700 hover:bg-zinc-100'
+              }`}
+            >
+              Repo
+            </button>
+          )}
+        </div>
+
+        <div className="hidden sm:flex items-center gap-2">
+          {hasPdf && (
+            <a
+              href={blocks.pdfUrl}
+              className="inline-flex items-center rounded-full border border-black/10 px-3 py-1.5 text-zinc-700 hover:border-black/40"
+              download
+            >
+              Download PDF
+            </a>
+          )}
+          {hasPpt && (
+            <a
+              href={blocks.pptUrl}
+              className="inline-flex items-center rounded-full border border-black/10 px-3 py-1.5 text-zinc-700 hover:border-black/40"
+              download
+            >
+              Download PPTX
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div className="p-3">
+        {tab === 'app' && hasLiveApp && (
+          <AppWindowEmbed url={blocks.liveAppUrl} title={`${item.title} — Live app`} />
+        )}
+
+        {tab === 'gallery' && hasGallery && (
+          <Carousel
+            images={imagesForCarousel}
+            viewportClass="h-[56vh] sm:h-[64vh] max-h-[780px]"
+            fit="scale-down"
+            padClass="p-3 sm:p-4"
+            canvasBgClass="bg-white"
+            showCaption={true}
+            showDots={true}
+          />
+        )}
+
+        {tab === 'pdf' && hasPdf && (
+          <PdfEmbed
+            url={blocks.pdfUrl}
+            className="h-[78vh]"
+            title={`${item.title} — PDF`}
+          />
+        )}
+
+        {tab === 'ppt' && hasPpt && (
+          <PptxEmbed
+            url={blocks.pptUrl}
+            className="h-[78vh]"
+            title={`${item.title} — PPTX`}
+          />
+        )}
+
+        {tab === 'video' && hasVideo && (
+          <VideoEmbed id={blocks.youtubeId} title={`${item.title} — Video`} />
+        )}
+
+        {tab === 'repo' && hasRepo && <RepoPreview ownerRepo={blocks.repo} />}
+      </div>
+    </div>
+  )
+}
+
 export const ItemDetail = ({ type }) => {
   const { id } = useParams()
   const item = findItem(type, id)
@@ -99,14 +269,6 @@ export const ItemDetail = ({ type }) => {
 
   const B = item.blocks || {}
 
-  // Build de-duplicated images for project/product carousel
-  const carouselImages = [
-    item.heroImage ? { src: item.heroImage, caption: item.title || 'Hero' } : null,
-    ...(item.gallery || []),
-  ]
-    .filter(Boolean)
-    .filter((im, idx, arr) => im?.src && arr.findIndex((x) => x.src === im.src) === idx)
-
   return (
     <main className="bg-white text-black">
       <section className="pt-10 sm:pt-16">
@@ -129,195 +291,7 @@ export const ItemDetail = ({ type }) => {
           {/* Unified layout for ALL types (projects, readings, products) */}
           <div className={`mt-6 grid grid-cols-1 gap-6 xl:gap-8 items-start`}>
             {/* ====== UNIVERSAL MEDIA VIEWER (Projects + Products) ====== */}
-            {(() => {
-              const galleryImages = (item.gallery || []).filter((im) => im?.src)
-              const hasGallery = galleryImages.length > 0
-              const hasLiveApp = !!B.liveAppUrl
-              const hasPdf = !!B.pdfUrl
-              const hasPpt = !!B.pptUrl
-              const hasVideo = !!B.youtubeId
-              const hasRepo = !!B.repo
-
-              const [tab, setTab] = useState(
-                hasLiveApp
-                  ? 'app'
-                  : hasGallery
-                  ? 'gallery'
-                  : hasPdf
-                  ? 'pdf'
-                  : hasPpt
-                  ? 'ppt'
-                  : hasVideo
-                  ? 'video'
-                  : hasRepo
-                  ? 'repo'
-                  : 'gallery'
-              )
-
-              if (!hasLiveApp && !hasGallery && !hasPdf && !hasPpt && !hasVideo && !hasRepo)
-                return null
-
-              const imagesForCarousel = hasGallery
-                ? [
-                    item.heroImage
-                      ? { src: item.heroImage, caption: item.title || 'Hero' }
-                      : null,
-                    ...galleryImages,
-                  ].filter(Boolean)
-                : []
-
-              return (
-                <div className="w-full rounded-[28px] border border-black/10 overflow-hidden bg-white">
-                  {/* Tabs */}
-                  <div className="flex items-center justify-between gap-3 p-2 sm:p-3 border-b">
-                    <div className="inline-flex rounded-full border border-black/10 overflow-hidden">
-                      {hasLiveApp && (
-                        <button
-                          onClick={() => setTab('app')}
-                          className={`px-3 py-1.5 text-sm ${
-                            tab === 'app'
-                              ? 'bg-zinc-900 text-white'
-                              : 'text-zinc-700 hover:bg-zinc-100'
-                          }`}
-                        >
-                          Live App
-                        </button>
-                      )}
-                      {hasGallery && (
-                        <button
-                          onClick={() => setTab('gallery')}
-                          className={`px-3 py-1.5 text-sm ${
-                            tab === 'gallery'
-                              ? 'bg-zinc-900 text-white'
-                              : 'text-zinc-700 hover:bg-zinc-100'
-                          }`}
-                        >
-                          Gallery
-                        </button>
-                      )}
-                      {hasPdf && (
-                        <button
-                          onClick={() => setTab('pdf')}
-                          className={`px-3 py-1.5 text-sm ${
-                            tab === 'pdf'
-                              ? 'bg-zinc-900 text-white'
-                              : 'text-zinc-700 hover:bg-zinc-100'
-                          }`}
-                        >
-                          PDF
-                        </button>
-                      )}
-                      {hasPpt && (
-                        <button
-                          onClick={() => setTab('ppt')}
-                          className={`px-3 py-1.5 text-sm ${
-                            tab === 'ppt'
-                              ? 'bg-zinc-900 text-white'
-                              : 'text-zinc-700 hover:bg-zinc-100'
-                          }`}
-                        >
-                          PPT
-                        </button>
-                      )}
-                      {hasVideo && (
-                        <button
-                          onClick={() => setTab('video')}
-                          className={`px-3 py-1.5 text-sm ${
-                            tab === 'video'
-                              ? 'bg-zinc-900 text-white'
-                              : 'text-zinc-700 hover:bg-zinc-100'
-                          }`}
-                        >
-                          Video
-                        </button>
-                      )}
-                      {hasRepo && (
-                        <button
-                          onClick={() => setTab('repo')}
-                          className={`px-3 py-1.5 text-sm ${
-                            tab === 'repo'
-                              ? 'bg-zinc-900 text-white'
-                              : 'text-zinc-700 hover:bg-zinc-100'
-                          }`}
-                        >
-                          Repo
-                        </button>
-                      )}
-                    </div>
-
-                    <div className="hidden sm:flex items-center gap-2">
-                      {hasPdf && (
-                        <a
-                          href={B.pdfUrl}
-                          className="inline-flex items-center rounded-full border border-black/10 px-3 py-1.5 text-zinc-700 hover:border-black/40"
-                          download
-                        >
-                          Download PDF
-                        </a>
-                      )}
-                      {hasPpt && (
-                        <a
-                          href={B.pptUrl}
-                          className="inline-flex items-center rounded-full border border-black/10 px-3 py-1.5 text-zinc-700 hover:border-black/40"
-                          download
-                        >
-                          Download PPTX
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Viewer */}
-                  <div className="p-3">
-                    {tab === 'app' && hasLiveApp && (
-                      <AppWindowEmbed
-                        url={B.liveAppUrl}
-                        title={`${item.title} — Live app`}
-                      />
-                    )}
-
-                    {tab === 'gallery' && hasGallery && (
-                      <Carousel
-                        images={imagesForCarousel}
-                        viewportClass="h-[56vh] sm:h-[64vh] max-h-[780px]"
-                        fit="scale-down"
-                        padClass="p-3 sm:p-4"
-                        canvasBgClass="bg-white"
-                        showCaption={true}
-                        showDots={true}
-                      />
-                    )}
-
-                    {tab === 'pdf' && hasPdf && (
-                      <PdfEmbed
-                        url={B.pdfUrl}
-                        className="h-[78vh]"
-                        title={`${item.title} — PDF`}
-                      />
-                    )}
-
-                    {tab === 'ppt' && hasPpt && (
-                      <PptxEmbed
-                        url={B.pptUrl}
-                        className="h-[78vh]"
-                        title={`${item.title} — PPTX`}
-                      />
-                    )}
-
-                    {tab === 'video' && hasVideo && (
-                      <VideoEmbed
-                        id={B.youtubeId}
-                        title={`${item.title} — Video`}
-                      />
-                    )}
-
-                    {tab === 'repo' && hasRepo && (
-                      <RepoPreview ownerRepo={B.repo} />
-                    )}
-                  </div>
-                </div>
-              )
-            })()}
+            <MediaViewer key={`${type}-${item.id}`} item={item} blocks={B} />
 
             {/* MAIN STACK (Unified for Projects + Products + Readings) */}
             <div className="space-y-4 sm:space-y-5">

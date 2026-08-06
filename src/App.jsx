@@ -10,6 +10,7 @@ import Products from './pages/Products'
 import Projects from './pages/Projects'
 import Readings from './pages/Readings'
 import Contact from './pages/Contact'
+import NotFound from './pages/NotFound'
 import { ProductDetail, ProjectDetail, ReadingDetail } from './pages/ItemDetail'
 
 const App = () => {
@@ -30,6 +31,7 @@ const App = () => {
           <Route path="/readings/:id" element={<ReadingDetail />} />
 
           <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
       </div>

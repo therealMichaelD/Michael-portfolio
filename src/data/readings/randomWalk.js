@@ -2,7 +2,7 @@ const randomWalk = {
     id: 'random-walk-down-wall-street',
     title: 'A Random Walk Down Wall Street',
     subtitle: 'Burton G. Malkiel',
-    href: '/readings/random-walk',
+    href: '/readings/random-walk-down-wall-street',
     tags: ['Investing'],
     heroImage: '/RandomWStreet.jpg', // Add hero image path for this book
     blocks: {

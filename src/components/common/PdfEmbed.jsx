@@ -14,10 +14,8 @@ export default function PdfEmbed({
   title = 'PDF viewer',
   cacheBust = true, // set to false if you *really* want caching between tab switches
 }) {
-  if (!url) return null
-
   // Normalize/encode: turn spaces into %20 etc.
-  const normalized = encodeURI(url.trim())
+  const normalized = url ? encodeURI(url.trim()) : ''
 
   // UA check for more stable renderer choice
   const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
@@ -45,8 +43,9 @@ export default function PdfEmbed({
       openHref: normalized,              // keep the clean URL for open/download
       instanceKey: `${now}-${normalized}` // force remount on each mount
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [normalized, cacheBust, isiOS, isSafari])
+
+  if (!url) return null
 
   return (
     <div className={`rounded-[28px] border border-black/10 overflow-hidden bg-white ${className}`}>

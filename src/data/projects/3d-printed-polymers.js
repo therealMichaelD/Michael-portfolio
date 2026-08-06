@@ -37,7 +37,7 @@ const threeDPrintedPolymers = {
       // 📄 Optional — add a PDF to enable the PDF tab:
       pdfUrl: '/ENGS24FinalReport.pdf',
 
-      pptUrl: 'PolymerShow.pptx',
+      pptUrl: '/PolymerShow.pptx',
   
       // 👥 Optional collaborators (renders at bottom if present)
       collaborators: [

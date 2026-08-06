@@ -4,7 +4,7 @@ const sapiens = {
   subtitle: 'Yuval Noah Harari',
   href: '/readings/sapiens',
   tags: ['History'],
-  heroImage: 'Sapiens.jpg', // Add hero image path for this book
+  heroImage: '/Sapiens.jpg', // Add hero image path for this book
   blocks: {
     overviewText: ' ',
     review: ' ',

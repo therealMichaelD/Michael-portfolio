@@ -4,7 +4,7 @@ const homoDeus = {
   subtitle: 'Yuval Noah Harari',
   href: '/readings/homo-deus',
   tags: ['History'],
-  heroImage: 'HomoDeus.jpg', // Add hero image path for this book
+  heroImage: '/HomoDeus.jpg', // Add hero image path for this book
   blocks: {
     overviewText: ' ',
     review: ' ',
