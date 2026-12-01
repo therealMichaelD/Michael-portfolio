@@ -135,7 +135,7 @@ const Home = () => {
               <p className="text-sm uppercase tracking-[0.4em] text-white/70">Chapter 05</p>
               <h3 className="mt-4 text-3xl sm:text-4xl font-semibold">Currently seeking</h3>
               <p className="mt-3 text-lg sm:text-xl max-w-3xl">
-                Engineering or Tech Management internship for Summer 2026. I am ready to jump into teams that want to
+                Engineering or Tech Management internship for Summer 2027. I am ready to jump into teams that want to
                 experiment boldly and ship meaningful products.
               </p>
             </article>
