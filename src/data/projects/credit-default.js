@@ -16,7 +16,7 @@ const creditDefault = {
 
   blocks: {
     overviewText:
-      'Team final project for ENGS 106: Principles of Machine Learning at Dartmouth (March 2026). Using six months of repayment, bill and payment history for 30,000 Taiwanese cardholders from 2005, just before the island\'s credit card crisis, we asked whether models can spot next-month default early, before the obvious delinquency signals show up.',
+      'Team final project for ENGS 106: Principles of Machine Learning at Dartmouth (March 2026). Using six months of repayment, bill and payment history for 30,000 Taiwanese cardholders from 2005, just before the island\'s credit card crisis, we asked whether models can spot next-month default early, before the obvious delinquency signals show up. My part was the logistic regression models.',
 
     problem:
       'Lenders usually watch delinquency status and utilization, which tend to flag trouble only once it is obvious. Only about 22% of accounts in the data defaulted, so a model that always predicts "no default" is already about 78% accurate. The useful question is whether a model can rank borrowers by risk early enough to intervene.',
@@ -25,8 +25,9 @@ const creditDefault = {
       'We compared traditional rule-based screens (recent delinquency, low payment rate, high utilization) with regularized logistic regression on engineered summary features over 1-, 3- and 6-month windows, k-nearest neighbors, and an LSTM that reads the monthly sequence alongside static borrower features. Models were judged on ROC-AUC, PR-AUC, recall, F1 and calibration rather than accuracy.',
 
     keyWork: [
+      'My part: built the regularized logistic regression models on raw monthly variables and on the engineered summary features, tuning L1 and L2 penalties with cross-validation over 1-, 3- and 6-month windows.',
       'Engineered features such as utilization ratio, payment ratio, maximum and trend of delinquency, bill statistics and payment volatility.',
-      'Tuned L1 and L2 penalties for logistic regression and the neighbor count and weighting for k-NN with cross-validation.',
+      'Tuned the neighbor count and weighting for k-NN with cross-validation.',
       'Built an LSTM over the six-month sequence (two LSTM layers with dropout) concatenated with a dense branch for static features, with class weights for the imbalance.',
       'Picked operating thresholds with Youden\'s J and checked calibration with reliability diagrams and the Brier score.',
     ],
