@@ -1,3 +1,4 @@
+import laneDetection from './lane-detection'
 import powerMeter from './power-meter'
 import oscilloscope from './oscilloscope'
 import duckcar from './duckcar'
@@ -10,6 +11,7 @@ import transistorAmRadio from './transistor-am-radio'
 
 
 export const PROJECTS = [
+  laneDetection,
   duckcar,
   powerMeter,
   oscilloscope,
