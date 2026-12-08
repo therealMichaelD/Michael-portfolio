@@ -6,8 +6,10 @@ const laneDetection = {
   href: '/projects/lane-detection',
   tags: ['Computer Vision', 'Image Processing', 'MATLAB', 'Tracking'],
 
-  heroImage: '/lanedetection/stages.png',
+  heroImage: '/lanedetection/lane-detection-card.jpg',
+  heroCaption: 'Pipeline output on a driving clip: detected boundaries in red, drivable lane shaded green',
   gallery: [
+    { src: '/lanedetection/stages.png', caption: 'Pipeline stages on an illustrative frame: input, contrast enhancement, lane pixels in the region of interest, fitted lanes' },
     { src: '/lanedetection/pipeline.png', caption: 'The full pipeline: pre-processing, feature extraction, detection and fitting, tracking' },
     { src: '/lanedetection/clahe.png', caption: 'CLAHE: split into tiles, equalize each with a clip limit' },
     { src: '/lanedetection/roi.png', caption: 'Trapezoidal region of interest (corners as fractions of frame width and height)' },

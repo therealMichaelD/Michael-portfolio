@@ -6,10 +6,12 @@ const creditDefault = {
   href: '/projects/credit-default',
   tags: ['Machine Learning', 'Credit Risk', 'LSTM', 'Logistic Regression'],
 
-  heroImage: '/creditdefault/poster.png',
+  heroImage: '/creditdefault/credit-default-card.png',
+  heroInGallery: false,
   gallery: [
-    { src: '/creditdefault/model-comparison.png', caption: 'Interpretable models vs traditional rule-based screens for next-month default' },
+    { src: '/creditdefault/poster.png', caption: 'Project poster' },
     { src: '/creditdefault/risk-deciles.png', caption: 'Observed default rate by predicted-risk decile for the best logistic regression model' },
+    { src: '/creditdefault/model-comparison.png', caption: 'Interpretable models vs traditional rule-based screens for next-month default' },
     { src: '/creditdefault/roc.png', caption: 'LSTM ROC curve on the held-out test set' },
     { src: '/creditdefault/lstm-training.png', caption: 'LSTM training history: loss, ROC-AUC, accuracy, precision and recall' },
   ],
