@@ -73,7 +73,7 @@ const MediaViewer = ({ item, blocks }) => {
 
   const imagesForCarousel = hasGallery
     ? [
-        item.heroImage ? { src: item.heroImage, caption: item.title || 'Hero' } : null,
+        item.heroImage && item.heroInGallery !== false ? { src: item.heroImage, caption: item.heroCaption || item.title || 'Hero' } : null,
         ...galleryImages,
       ].filter(Boolean)
     : []
