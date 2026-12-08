@@ -12,7 +12,7 @@ const randomWalk = {
     blocks: {
       overviewText: ' ',
       review:
-        'I read this while taking ENGS 93: Engineering Statistics at Dartmouth, and I wrote my course essay on where the two meet. Malkiel argues that short-term prices are close to unpredictable, so the investor who wins is the one who designs a system that performs well under uncertainty: start early, stay consistent, diversify, and keep your own biases out of it. I rebuilt several of his arguments as simulations in Excel, MATLAB and JMP to check them.',
+        'I read this while taking ENGS 93: Engineering Statistics at Dartmouth in Fall 2025, and I wrote my course essay on where the two meet. Malkiel argues that short-term prices are close to unpredictable, so the investor who wins is the one who designs a system that performs well under uncertainty: start early, stay consistent, diversify, and keep your own biases out of it. I rebuilt several of his arguments as simulations in Excel, MATLAB and JMP to check them.',
       quotes: [
         'No one person or institution consistently knows more than the market.',
         'The correct holding period for the stock market is forever.',
@@ -28,7 +28,7 @@ const randomWalk = {
       bibliography: [
         { k: 'Author', v: 'Burton G. Malkiel' },
         { k: 'Published', v: '1973' },
-        { k: 'Read for', v: 'ENGS 93: Engineering Statistics (essay)' },
+        { k: 'Read for', v: 'ENGS 93: Engineering Statistics, Fall 2025 (essay)' },
       ],
       links: [],
     },
