@@ -43,8 +43,9 @@ const renderSurfaceRows = (surfaces, keyPrefix = 'surface-row') => {
   ))
 }
 
-const getInitialMediaTab = ({ hasLiveApp, hasGallery, hasPdf, hasPpt, hasVideo, hasRepo }) => {
+const getInitialMediaTab = ({ hasLiveApp, hasDemo, hasGallery, hasPdf, hasPpt, hasVideo, hasRepo }) => {
   if (hasLiveApp) return 'app'
+  if (hasDemo) return 'video'
   if (hasGallery) return 'gallery'
   if (hasPdf) return 'pdf'
   if (hasPpt) return 'ppt'
@@ -59,12 +60,13 @@ const MediaViewer = ({ item, blocks }) => {
   const hasLiveApp = Boolean(blocks.liveAppUrl)
   const hasPdf = Boolean(blocks.pdfUrl)
   const hasPpt = Boolean(blocks.pptUrl)
-  const hasVideo = Boolean(blocks.youtubeId)
+  const hasDemo = Boolean(blocks.demoVideoUrl)
+  const hasVideo = Boolean(blocks.youtubeId) || hasDemo
   const hasRepo = Boolean(blocks.repo)
   const hasMedia = hasLiveApp || hasGallery || hasPdf || hasPpt || hasVideo || hasRepo
 
   const [tab, setTab] = useState(() =>
-    getInitialMediaTab({ hasLiveApp, hasGallery, hasPdf, hasPpt, hasVideo, hasRepo })
+    getInitialMediaTab({ hasLiveApp, hasDemo, hasGallery, hasPdf, hasPpt, hasVideo, hasRepo })
   )
 
   if (!hasMedia) return null
@@ -89,6 +91,17 @@ const MediaViewer = ({ item, blocks }) => {
               }`}
             >
               Live App
+            </button>
+          )}
+          {hasDemo && (
+            <button
+              type="button"
+              onClick={() => setTab('video')}
+              className={`px-3 py-1.5 text-sm ${
+                tab === 'video' ? 'bg-zinc-900 text-white' : 'text-zinc-700 hover:bg-zinc-100'
+              }`}
+            >
+              Demo
             </button>
           )}
           {hasGallery && (
@@ -124,7 +137,7 @@ const MediaViewer = ({ item, blocks }) => {
               PPT
             </button>
           )}
-          {hasVideo && (
+          {!hasDemo && hasVideo && (
             <button
               type="button"
               onClick={() => setTab('video')}
@@ -203,7 +216,27 @@ const MediaViewer = ({ item, blocks }) => {
           />
         )}
 
-        {tab === 'video' && hasVideo && (
+        {tab === 'video' && hasDemo && (
+          <figure>
+            <video
+              src={blocks.demoVideoUrl}
+              poster={blocks.demoPosterUrl}
+              className="w-full max-h-[64vh] rounded-lg bg-black object-contain"
+              controls
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={`${item.title} — Demo video`}
+            />
+            {blocks.demoCaption && (
+              <figcaption className="mt-2 text-center text-sm text-zinc-500">{blocks.demoCaption}</figcaption>
+            )}
+          </figure>
+        )}
+
+        {tab === 'video' && !hasDemo && hasVideo && (
           <VideoEmbed id={blocks.youtubeId} title={`${item.title} — Video`} />
         )}
 

@@ -47,6 +47,9 @@ const laneDetection = {
       { k: 'Next steps', v: "Bird's-eye view with sliding-window fits for sharp curves, adaptive color thresholds, a Kalman filter in place of the heuristic gates" },
     ],
 
+    demoVideoUrl: '/lanedetection/lane-detection-demo.mp4',
+    demoPosterUrl: '/lanedetection/lane-detection-poster.jpg',
+    demoCaption: 'Output of the pipeline on a 15-second driving clip: detected boundaries in red, drivable lane shaded green.',
     pdfUrl: '/lanedetection/ENGS111_Lane_Detection_Report.pdf',
     repo: 'therealMichaelD/engs111-lane-detection',
   },
