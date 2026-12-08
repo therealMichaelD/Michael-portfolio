@@ -1,54 +1,43 @@
 const powerMeter = {
     id: 'power-meter',
     title: 'ESP32 Smart Power Meter',
-    subtitle: 'Compact smart meter for precision current and voltage measurement.',
+    subtitle: 'ESP32 power meter with a live desktop dashboard for voltage, current and power.',
     href: '/projects/power-meter',
-    tags: ['ESP32', 'INA219', 'WebSerial'],
+    tags: ['ESP32', 'INA219', 'Processing'],
     heroImage: '/ESP32SmartMeterGUI.jpg', // 🖼️
     gallery: [
       { src: '/ESP32Wiring.jpeg', caption: 'Breadboard prototype' }, // 🖼️ add more
     ],
     blocks: {
       overviewText:
-        'A compact ESP32-based smart meter using the INA219 current/voltage sensor, streaming real-time power measurements over WebSerial for visualization and analysis.',
+        'An ESP32 reads an INA219 current and voltage sensor over I2C and streams bus voltage, current and power over serial. A Processing dashboard plots the readings live, shows running energy and charge, logs every sample to CSV and alerts when the voltage crosses a threshold.',
       skillsTools: [
-        { k: 'Skills', v: 'Embedded C/C++, firmware bring-up, I2C Communication, Serial Protocols, Data Acquisition, Calibration, Error Analysis, Real-Time System Debugging' },
-        { k: 'Tools', v: 'ESP-IDF/Arduino IDE, Logic Analyzer, Oscilloscope, Multimeter' },
-        { k: 'Hardware', v: 'ESP32 DevKitC, INA219 current/voltage sensor, level shifting, relay switching' },
-        { k: 'Interfaces', v: 'WebSerial-Based Dashboard With Real-Time Plotting, Serial Protocol For Calibration And Debug' },
+        { k: 'Skills', v: 'Embedded C/C++, I2C communication, serial communication, data acquisition, data logging, live data visualization' },
+        { k: 'Tools', v: 'Arduino IDE, Adafruit INA219 library, Processing' },
+        { k: 'Hardware', v: 'ESP32 development board, Adafruit INA219 current/voltage sensor (I2C on GPIO 20 and 19)' },
+        { k: 'Interfaces', v: 'Serial link at 115200 baud to a Processing desktop dashboard with keyboard controls' },
       ],
       architectureNotes: [
-        'I²C communication between ESP32 and INA219 for precision power sensing.',
-        'ISR-driven data sampling with buffering for smooth streaming.',
-        'WebSerial pipeline for real-time measurement plotting in browser.',
-        'Calibration hooks for measurement accuracy and drift compensation.'
-      ],
-      performance: [
-        'Measurement accuracy: ±1.5% (after calibration).',
-        'Sampling rate: up to 1 kHz effective throughput.',
-        'Latency: ~45 ms',
-      ],
-      benchmarks: [
-        { k: 'Throughput', v: '2.4k samples/s sustained' },
-        { k: 'Noise floor', v: '<3 mVrms on shielded wiring' },
-        { k: 'Thermal drift', v: '<0.4% across 20°C' },
-        { k: 'Power', v: '~180 mW total draw' },
+        'I²C link between the ESP32 and the INA219 for bus voltage, shunt voltage, current and power.',
+        'Firmware takes one reading per second (1 Hz) and prints it over serial.',
+        'Processing dashboard parses each sample and plots voltage, current and power live, with running energy (mWh) and charge (mAh).',
+        'Keyboard controls: start or stop CSV logging, pause, clear the graphs, reset energy and charge, switch units, and set a voltage threshold alert.',
       ],
       timeline: [
-        'Week 1 — Requirements & block diagram.',
-        'Week 2 — Prototype firmware & serial link.',
-        'Week 3 — Web UI plots & calibration.',
-        'Week 4 — Long-run test & performance report.',
+        'Wired the INA219 to the ESP32 on a breadboard.',
+        'Wrote the firmware that reads the sensor and prints each sample over serial.',
+        'Built the Processing dashboard: live graphs, energy and charge, unit switching.',
+        'Added CSV logging and the voltage threshold alert.',
       ],
       risks: [
         'Sensor saturation at high load → add shunt options.',
         'Noise coupling → ground routing rework on next PCB.',
-        'Next: OTA updates + calibration wizard.',
+        'Next: faster sampling, OTA updates and a calibration step.',
       ],
 
       repo: 'therealMichaelD/ESP32_SmartMeter_Code',
 
     },
   }
-  
+
   export default powerMeter
